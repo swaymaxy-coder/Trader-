@@ -22,7 +22,7 @@ async function holen() {
   const text = await r.loadString();
   if (r.response.statusCode !== 200 || !einfuegen(text)) throw new Error("Die App kam nicht vollständig an.");
 }
-const kern = () => fm.fileExists(pfad("kern.js")) ? fm.readString(pfad("kern.js")) : "";
+const kern = () => fm.fileExists(pfad("kern.js")) ? fm.read(pfad("kern.js")).toRawString() : "";
 const starten = () => new (Object.getPrototypeOf(async () => {}).constructor)(kern())();
 
 // Fassungen vor 9 können sich nicht selbst erneuern, also einmal von hier aus holen
