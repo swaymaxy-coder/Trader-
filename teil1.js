@@ -19,7 +19,7 @@ function einfuegen(text) {
 async function holen() {
   const r = new Request(NEU + "teil2.txt?" + Date.now());
   r.timeoutInterval = 60;
-  const text = await r.loadString();
+  const text = (await r.load()).toRawString();
   if (r.response.statusCode !== 200 || !einfuegen(text)) throw new Error("Die App kam nicht vollständig an.");
 }
 const kern = () => fm.fileExists(pfad("kern.js")) ? fm.read(pfad("kern.js")).toRawString() : "";
